@@ -1,9 +1,9 @@
 [meta]
 name = "PB Recorder"
 id = "pb-recorder"
-version = "1.0.0"
+version = "1.0.1"
 author = "Winter"
-description = "Automatically save game-window video and game audio when the game awards a personal best."
+description = "Records your runs and saves a video when you set a personal best."
 
 [script]
 # Compiled together, in this order. On one line: the plugin manager reads no longer lists.

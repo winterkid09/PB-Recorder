@@ -27,7 +27,7 @@ does the recording. No OBS or FFmpeg needed. It doesn't change physics, race tim
 
 ## Installation
 
-> **1.0.0 is not released yet.** To test it, install the plugin manager from its `native-recording` branch, as
+> **PB Recorder is in beta.** To test it, install the plugin manager from its `native-recording` branch, as
 > [its README](https://github.com/winterkid09/ballest-plugin-manager/tree/native-recording#install) says.
 
 PB Recorder installs from inside the game, in two steps:
