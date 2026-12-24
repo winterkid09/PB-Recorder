@@ -232,8 +232,9 @@ It is kept across game starts, for the last 200 recordings.
 - Re-encodes are made one at a time. **Switch to this** on a queued one starts it now: the one under way goes back in the
   queue right behind it, and goes on from the parts and tries it had finished. **Cancel** takes a queued one out of the
   queue. Its source recording is kept.
-- **New re-encode** makes another re-encode with other settings, while the source is on disk or in memory. The source is
-  kept then, unless an earlier re-encode still waiting was set to delete it: it is deleted after the last one.
+- **New re-encode** makes another re-encode with other settings, while the source is on disk or in memory. Its button says
+  **Add to queue** instead of **Start re-encode** while another one is under way: the new one waits its turn. The source is
+  kept, unless an earlier re-encode still waiting was set to delete it: it is deleted after the last one.
 - **Save source to disk** is there for a source that is only in memory (**Prefer re-encoding from memory buffer**).
   Once it is saved the game can be closed, and the re-encode is done at the next start.
 - Each **re-encode** is queued, in progress (with how far it is), paused until the run ends, finished or failed (with the

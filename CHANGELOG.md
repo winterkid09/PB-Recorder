@@ -3,6 +3,12 @@
 What changes for players, newest first. The format is [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the
 versions follow [semantic versioning](https://semver.org).
 
+## Unreleased
+
+### Changed
+
+- The button that makes a **New re-encode** says **Add to queue** while another re-encode is under way.
+
 ## [1.0.1] - beta 2
 
 The fixes marked \* need beta 2 of the plugin manager as well.

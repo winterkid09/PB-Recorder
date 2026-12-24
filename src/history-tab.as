@@ -504,6 +504,12 @@ void UpdateHistory(float dt)
     }
 }
 
+// What the form's button does: while another re-encode is under way (or paused for a run) the new one waits behind it.
+string AgainStartText(bool waits)
+{
+    return waits ? "Add to queue" : "Start re-encode";
+}
+
 // "New re-encode": the Re-encoder tab's choices for one recording that is still there. It starts from that tab's own
 // (held under what the recording is) and changes none of them.
 Source@ again;
@@ -519,6 +525,7 @@ UI::Button@ againStart;
 UI::Button@ againCancel;
 array<int> againW, againH;
 string againShown;
+string againStartShown;
 
 void BuildAgainForm()
 {
@@ -552,7 +559,8 @@ void BuildAgainForm()
     controls.NewRow();
     controls.AddSpace(0);
     @againCancel = controls.AddButton("Back");
-    @againStart = controls.AddButton("Start re-encode");
+    againStartShown = AgainStartText(false);
+    @againStart = controls.AddButton(againStartShown);
     controls.AddSpace(0);
 }
 
@@ -608,6 +616,12 @@ void UpdateAgainForm()
     {
         againShown = text;
         againPreview.text = text;
+    }
+    const string start = AgainStartText(AnotherRuns(0));        // it can start or finish while the form is open
+    if (start != againStartShown)
+    {
+        againStartShown = start;
+        againStart.label = start;
     }
     if (!againStart.Clicked()) return;
     Recording::Reencode(again.id, kCodecKeys[CodecOfKey(key)], HardwareOfKey(key), againW[at], againH[at], againFps.Value(), audio,
