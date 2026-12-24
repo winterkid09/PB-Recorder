@@ -301,6 +301,7 @@ void Main()
     FillReFps();
     FillReAudio();
     ShowPreview();
+    singleFolderSeen = SingleFolderMode;
     OnSettingsChanged();     // so the first frame already shows the resolved folder and memory tooltip
 }
 
@@ -318,6 +319,7 @@ void Update(float dt)
     }
 
     TakeLoweredFpsAndSize();
+    TakeMoveAnswer();
 
     // The game's own info (resolution, frame rate ceiling) needs a moment to settle before the recorder may start at
     // all, not synchronously in Main() (the game window/config may not be ready yet at plugin load).
@@ -421,6 +423,28 @@ void Update(float dt)
     UI::SetCursorVisible(open);
 }
 
+// "Single folder mode" was switched: new files follow it at once, the existing ones only if the player says so.
+void AskToMove()
+{
+    singleFolderSeen = SingleFolderMode;
+    askedToMove = false;
+    if (Recording::FilesToMove(folder, SingleFolderMode) == 0) return;
+    askedToMove = SingleFolderMode
+        ? Settings::Ask("move existing files?", "New files are now saved directly in the output folder. Your existing recordings and re-encodes "
+                        "there can be moved out of their map folders too. Map folders that end up empty are removed.", "move files", "leave them")
+        : Settings::Ask("move existing files?", "New files are now saved in a folder for each map. Your existing recordings and re-encodes in the "
+                        "output folder can be moved into their map folders too.", "move files", "leave them");
+}
+
+void TakeMoveAnswer()
+{
+    if (!askedToMove) return;
+    const int answer = Settings::Answer();
+    if (answer == 0) return;
+    askedToMove = false;
+    if (answer > 0) Recording::MoveFiles(folder, SingleFolderMode);
+}
+
 // A [Setting] changed (the player edited it on this plugin's native settings page, or Settings::Set did): re-resolve
 // the folder if it changed, and mark the recorder's settings dirty so the next attempt picks up the rest.
 void OnSettingsChanged()
@@ -431,6 +455,8 @@ void OnSettingsChanged()
     folder = resolved != "" ? resolved : Recording::DefaultFolder();
     if (memoryInfo !is null) ShowMemoryTooltip();
     Recording::SetIntro(MapIntro);
+    Recording::SetSingleFolder(SingleFolderMode);
+    if (SingleFolderMode != singleFolderSeen) AskToMove();
     // Tells the re-encodes already queued or running what to do during runs, with the recorder off too. The first
     // Update() does it at launch.
     if (!firstUpdate) Recording::ResumeReencodes(DuringGameplay());

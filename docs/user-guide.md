@@ -226,7 +226,7 @@ It is kept across game starts, for the last 200 recordings.
 - Runs recorded before the recorder kept track of what they achieved have no icon, and older top 10 runs a plain **10**.
 - **Re-enc** is a re-encode. A file that was deleted, or never saved, is struck through. Sizes are green under 1 GB,
   orange under 10 GB and red from there on.
-- **Show in folder** opens the map's folder.
+- **Show in folder** opens the folder the run's files are in.
 - The **trash can** beside a source or re-encode deletes its file for good, after asking once. A source's is off while a
   re-encode still needs it. When the last file of a run is gone, the run leaves the list.
 - Re-encodes are made one at a time. **Switch to this** on a queued one starts it now: the one under way goes back in the
@@ -266,6 +266,13 @@ Recordings default to your Windows Videos folder under `Ballest`, in a folder fo
 The last two parts say what made the file: `HW` is the graphics card's video encoder and `SW` is the processor or PyroWave, followed
 by `H264`, `H265`, `AV1` or `PYW` (PyroWave). If you get the same time on a map twice, the later run has ` (2)` after the player's
 name, in all its files. Nothing is ever overwritten, and videos from before these names keep the ones they have.
+
+With **Single folder mode** on, in the plugin's settings under **Output folder**, there are no map folders: every file goes
+directly into the output folder. When you switch it on or off, a question asks whether to move the files that are already
+there. **Move files** takes them out of their map folders, or back into them, and removes map folders that end up empty;
+**Leave them** only changes where new files go. Files of a run that is still being re-encoded follow when that is done, and a
+file that another program has open moves when the game next starts. Recordings in an output folder you used earlier stay there.
+
 An empty or relative output path (the **Output folder** setting) is resolved beneath that default folder.
 
 ## When something goes wrong

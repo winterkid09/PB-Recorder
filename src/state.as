@@ -67,6 +67,8 @@ const string kDefaultOutputFolder = "%USERPROFILE%\\Videos\\Ballest";
 // Shown on this plugin's own page of the host's Plugin Manager settings (cog icon), not in this window.
 [Setting name="Output folder" description="Where recordings (and re-encodes) are saved."]
 string OutputFolder = kDefaultOutputFolder;
+[Setting name="Single folder mode" description="Saves every file directly in the output folder, instead of in a folder for each map. Asks whether to move the files that are already there."]
+bool SingleFolderMode = false;
 [Setting name="Memory usage ceiling" min=50 max=95 description="Auto's memory buffer grows until total system memory usage would reach this percentage."]
 int MemoryCeilingPercent = 90;
 [Setting name="Start recorder at game launch" description="Enables the recorder every time the game starts, even if it was disabled when the game last closed. It records once you enter a map. Off: the recorder stays as you last left it."]
@@ -84,6 +86,8 @@ bool MapIntro = true;
 // What "Discard source recording when" replaced: read once, to carry an "off" over (LoadKeepSizes).
 [Setting hidden]
 bool DeleteOriginalAfterReencode = true;
+bool singleFolderSeen = false;      // SingleFolderMode as it last was, to tell when the player changes it
+bool askedToMove = false;           // the question about moving the existing files is on screen
 string folder;                     // OutputFolder, resolved (environment variables expanded, defaulted if invalid)
 int encoder = 1;                   // index into kEncoderKeys (default H.264)
 int reencoder = 1;                 // index into kReencoderKeys

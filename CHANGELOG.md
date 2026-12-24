@@ -5,6 +5,13 @@ versions follow [semantic versioning](https://semver.org).
 
 ## Unreleased
 
+The change marked \* needs the next beta of the plugin manager as well.
+
+### Added
+
+- \* **Single folder mode**, under **Output folder** in the plugin's settings: every file goes directly into the output folder
+  instead of a folder for each map. Switching it asks whether to move the existing files too.
+
 ### Changed
 
 - The button that makes a **New re-encode** says **Add to queue** while another re-encode is under way.
