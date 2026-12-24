@@ -265,7 +265,9 @@ An empty or relative output path (the **Output folder** setting) is resolved ben
 The recorder icon at the bottom left of the screen turns **blocked** (red) when the attempt in progress is not being recorded (for
 example when the recorder cannot keep up and drops to a lower resolution, or is still preparing), until the next
 attempt begins. It turns **degraded** (yellow) when an attempt is recorded but not cleanly: a quarter or more of
-its frames were dropped or late, so the video has repeated frames and the audio glitches. Both, and failed
+its frames were dropped or late, so the video has repeated frames and the audio glitches. When that goes on for about
+4 seconds, the run is still recorded to its end, and the next one gets a lower **Frame rate** (or, at 60 fps, a lower
+**Resolution**), which turns its **Auto** off. The **Video Encoder** is never changed for this. Both, and failed
 saves or re-encodes, are written to **Last error** under **Debug** and the host log.
 A crash may leave an `.attempt-*` file.
 

@@ -353,11 +353,28 @@ int AutoEncoderIndex()
 // True when it picked another encoder. PyroWave from the last session is kept for the first seconds: the host says no
 // until it has tried it, and leaving it would also cut a high bitrate set by hand to the other encoders' limit.
 float sinceLaunch = 0;
+
+// For the log: what Auto's choice between PyroWave and the others went by.
+string AutoEncoderReason()
+{
+    if (!ReencodeAfterRun) return "Re-encode after run is off";
+    if (AutoWantsPyrowave() && !Recording::HardwareEncoderSupported(width, height, fps.value, "pyrowave"))
+        return "PyroWave did not start here, or is still being tried";
+    if (usableGiB < 0) return "";
+    string reason = Megabytes(usableGiB) + " GB of memory is free for a recording";
+    if (expectedLength > 0)
+        reason += "; with PyroWave, one on this map may take " + Megabytes(RecordingGiB(MegabitsFor(width, height, fps.value, true), expectedLength)) + " GB";
+    return reason;
+}
+
 bool RefreshAutoEncoder()
 {
     if (!autoEncoder.on) return false;
     int at = AutoEncoderIndex();
     if (at == encoder || (pyrowave && sinceLaunch < 3.0f)) return false;
+    const string reason = AutoEncoderReason();
+    Log::Info("Auto video encoder: " + kEncoderNames[encoder] + " to " + kEncoderNames[at] + " from the next recording"
+              + (reason != "" ? " (" + reason + ")" : ""));
     encoder = at;
     encoderBox.selected = encoder;
     ApplyEncoder();
