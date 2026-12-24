@@ -256,8 +256,15 @@ dropped by **Discard the recording early when** is neither.
 
 ## Files
 
-Recordings default to your Windows Videos folder under `Ballest`, in a folder for each map, named
-`Ballest_[map]_[time]_[player].mkv`; re-encodes go beside them and are always `.mp4`. Existing recordings are not overwritten.
+Recordings default to your Windows Videos folder under `Ballest`, in a folder for each map, with their re-encodes beside them:
+
+- Source: `Ballest_[map]_[time]_[player]_Src00_SW_PYW.mkv`
+- Re-encodes: `Ballest_[map]_[time]_[player]_Enc01_HW_AV1.mp4`, then `Enc02`, `Enc03` and so on, one number for each re-encode of
+  that run. A deleted one's number isn't used again. One cut into parts ends in `_Part1`, `_Part2`...
+
+The last two parts say what made the file: `HW` is the graphics card's video encoder and `SW` is the processor or PyroWave, followed
+by `H264`, `H265`, `AV1` or `PYW` (PyroWave). If you get the same time on a map twice, the later run has ` (2)` after the player's
+name, in all its files. Nothing is ever overwritten, and videos from before these names keep the ones they have.
 An empty or relative output path (the **Output folder** setting) is resolved beneath that default folder.
 
 ## When something goes wrong

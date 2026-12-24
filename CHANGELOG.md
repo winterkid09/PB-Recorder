@@ -13,6 +13,8 @@ The first public release.
 - Recording with H.264, H.265 or AV1 on the graphics card, or PyroWave, into memory first.
 - Automatic resolution, frame rate, bitrate, encoder and memory buffer, which take the map's length into account.
 - Re-encoding to MP4 within a file size, with a prediction of the number of files and their quality.
+- File names that say what each video is: `Src00` for the source recording, `Enc01` and up for its re-encodes, then the encoder.
+  Every one is different, so nothing is written over.
 - A History tab with every recording and its re-encodes: make another, switch, cancel, try again, delete. Each run shows its
   title card, and a slideshow of the run while the mouse is over it.
 - Which source recordings to discard, when to discard a recording early, and the audio codec (MP3, Opus or AAC).
