@@ -178,7 +178,8 @@ time. **Slow down re-encoder** lets it carry on during the run: a software AV1
 re-encode moves onto a few whole cores of its own (a quarter of the processor's
 cores) at the lowest priority and gets every core back when the run is over;
 other encoders run at about half speed. A software AV1 re-encode otherwise uses
-half of the cores, so the game and the recorder keep the rest.
+half of the cores, so the game and the recorder keep the rest. A change takes
+effect at once, also for re-encodes that are already queued or paused.
 
 ### How the file size is met
 

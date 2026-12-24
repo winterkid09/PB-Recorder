@@ -431,6 +431,9 @@ void OnSettingsChanged()
     folder = resolved != "" ? resolved : Recording::DefaultFolder();
     if (memoryInfo !is null) ShowMemoryTooltip();
     Recording::SetIntro(MapIntro);
+    // Tells the re-encodes already queued or running what to do during runs, with the recorder off too. The first
+    // Update() does it at launch.
+    if (!firstUpdate) Recording::ResumeReencodes(DuringGameplay());
     Changed();
 }
 
