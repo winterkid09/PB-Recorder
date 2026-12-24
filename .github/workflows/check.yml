@@ -28,7 +28,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          path: PB-Recorder
+          path: ballest-PB-recorder
       - uses: actions/checkout@v4
         with:
           repository: winterkid09/ballest-plugin-manager

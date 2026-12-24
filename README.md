@@ -32,7 +32,7 @@ does the recording. No OBS or FFmpeg needed. It doesn't change physics, race tim
 
 Close the game first. If you use the stock plugin manager, this replaces it; your plugins and their settings stay.
 
-1. Download `ballest-pb-recorder-X.Y.Z.zip` from the [latest release](https://github.com/winterkid09/PB-Recorder/releases/latest).
+1. Download `ballest-pb-recorder-X.Y.Z.zip` from the [latest release](https://github.com/winterkid09/ballest-PB-recorder/releases/latest).
 2. In Steam, right-click the game and pick **Manage › Browse local files**, then open `Ballest\Binaries\Win64`.
 3. Extract the zip there, so `version.dll` and the `plugins` folder are next to `Ballest-Win64-Shipping.exe`.
 4. Start the game. **PB recorder** is in the footer at the bottom of the screen.

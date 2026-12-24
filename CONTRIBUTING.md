@@ -15,12 +15,12 @@ The plugin runs only in the [plugin manager's recording build](https://github.co
 its recording code is there too. Clone both next to each other:
 
 ```bash
-git clone https://github.com/winterkid09/PB-Recorder.git
+git clone https://github.com/winterkid09/ballest-PB-recorder.git
 git clone https://github.com/winterkid09/ballest-plugin-manager.git
 cd ballest-plugin-manager
 ./build.sh                  # what this needs installed: docs/host.md, "Build"
 ./build.sh pyrowave         # optional
-./install.sh --from-build   # installs the build and PB-Recorder from the folder next to it
+./install.sh --from-build   # installs the build and ballest-PB-recorder from the folder next to it
 ```
 
 ## Testing
@@ -37,7 +37,7 @@ These environment variables change what the plugin manager's scripts do. None of
 | Variable | Used by | Meaning |
 | --- | --- | --- |
 | `BALLEST_GAME_DIR` | `build.sh install` | The game's `Binaries\Win64` folder, if it isn't in Steam's default place |
-| `PB_RECORDER_DIR` | `tools/package.sh`, `install.sh --from-build` | This repository's folder, if it isn't `../PB-Recorder` |
+| `PB_RECORDER_DIR` | `tools/package.sh`, `install.sh --from-build` | This repository's folder, if it isn't `../ballest-PB-recorder` |
 | `RECORDING_TEST=1` | `tools/tests/run.sh` | Also records a real window (Windows and a graphics card) |
 | `VMAF_CAPTURE_TEST=1` | `tools/tests/run.sh`, with the one above | Also measures that recording's quality; `VMAF_WIDTH`, `VMAF_HEIGHT`, `VMAF_FPS`, `VMAF_MBPS` and `VMAF_SECONDS` set it up |
 
