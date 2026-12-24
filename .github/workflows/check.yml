@@ -1,0 +1,38 @@
+# Checks the files on every pull request and, once both repositories are public, compiles the plugin against the plugin
+# manager's real API and runs its script tests.
+name: check
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  files:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python tools/check.py
+
+  compile:
+    if: ${{ !github.event.repository.private }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: PB-Recorder
+      - uses: actions/checkout@v4
+        with:
+          repository: winterkid09/ballest-plugin-manager
+          path: ballest-plugin-manager
+      - run: sudo apt-get update -q && sudo apt-get install -qy nasm wine64
+      - run: ballest-plugin-manager/tools/fetch_compiler.sh
+      - run: ballest-plugin-manager/tools/tests/run.sh

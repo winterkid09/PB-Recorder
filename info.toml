@@ -1,0 +1,10 @@
+[meta]
+name = "PB Recorder"
+id = "pb-recorder"
+version = "1.0.0"
+author = "Winter"
+description = "Automatically save game-window video and game audio when the game awards a personal best."
+
+[script]
+# Compiled together, in this order. On one line: the plugin manager reads no longer lists.
+files = ["src/constants.as", "src/controls.as", "src/state.as", "src/recorder-tab.as", "src/reencoder-tab.as", "src/history-tab.as", "src/recorder-sections.as", "src/debug-tab.as", "main.as"]

@@ -1,0 +1,19 @@
+# what the plugin manager writes while the plugin runs from this folder
+*.log
+# recordings and their leftovers
+*.mkv
+*.mp4
+*.part
+*.pcm
+# packed releases
+*.zip
+*.7z
+# editors and systems
+.vscode/
+.vs/
+.idea/
+*.swp
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
