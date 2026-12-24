@@ -2,6 +2,7 @@
 name = "PB Recorder"
 id = "pb-recorder"
 version = "1.0.1"
+min_host = "0.40.2.2"
 author = "Winter"
 description = "Records your runs and saves a video when you set a personal best."
 

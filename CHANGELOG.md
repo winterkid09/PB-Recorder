@@ -3,36 +3,29 @@
 What changes for players, newest first. The format is [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the
 versions follow [semantic versioning](https://semver.org).
 
-## Unreleased
+## [1.0.1] - beta 2
 
-The change marked \* needs the next beta of the plugin manager as well.
+Needs beta 2 of the plugin manager, which the game offers first.
 
 ### Added
 
-- \* **Single folder mode**, under **Output folder** in the plugin's settings: every file goes directly into the output folder
+- **Single folder mode**, under **Output folder** in the plugin's settings: every file goes directly into the output folder
   instead of a folder for each map. Switching it asks whether to move the existing files too.
+- A logo.
+- File names that say what each video is: `Src00` for the source recording, `Enc01` and up for its re-encodes, then the
+  encoder. Every one is different, so nothing is written over. Older videos keep their names.
+- The log says when Auto switches the video encoder, and why.
 
 ### Changed
 
 - The button that makes a **New re-encode** says **Add to queue** while another re-encode is under way.
 
-## [1.0.1] - beta 2
-
-The fixes marked \* need beta 2 of the plugin manager as well.
-
-### Added
-
-- A logo.
-- \* File names that say what each video is: `Src00` for the source recording, `Enc01` and up for its re-encodes, then the
-  encoder. Every one is different, so nothing is written over. Older videos keep their names.
-- The log says when Auto switches the video encoder, and why.
-
 ### Fixed
 
-- \* **Slow down re-encoder** paused the re-encodes that were already waiting or running. It now reaches them at once.
-- \* A PyroWave recording that can't keep up lowers the frame rate for the next run, then the resolution, as the other
+- **Slow down re-encoder** paused the re-encodes that were already waiting or running. It now reaches them at once.
+- A PyroWave recording that can't keep up lowers the frame rate for the next run, then the resolution, as the other
   encoders did.
-- \* Changed settings weren't used while you kept restarting. The next run now takes them.
+- Changed settings weren't used while you kept restarting. The next run now takes them.
 
 ## [1.0.0] - 2026-12-24, beta 1
 
