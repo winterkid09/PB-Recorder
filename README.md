@@ -3,7 +3,7 @@
 A plugin for **Ballest of Them All** that records your runs and saves a video when you set a personal best. Recording
 goes on in the background; a run that isn't a PB leaves nothing behind.
 
-It comes with its own build of the [Ballest plugin manager](https://github.com/winterkid09/ballest-plugin-manager), which
+It needs its own build of the [Ballest plugin manager](https://github.com/winterkid09/ballest-plugin-manager), which
 does the recording. No OBS or FFmpeg needed. It doesn't change physics, race times or what is sent to the leaderboards.
 
 ## Key features
@@ -27,28 +27,23 @@ does the recording. No OBS or FFmpeg needed. It doesn't change physics, race tim
 
 ## Installation
 
-> **1.0.0 is not released yet**, so there is no download to install. Until then you can
-> [build it yourself](CONTRIBUTING.md).
+> **1.0.0 is not released yet.** To test it, install the plugin manager from its `native-recording` branch, as
+> [its README](https://github.com/winterkid09/ballest-plugin-manager/tree/native-recording#install) says.
 
-Close the game first. If you use the stock plugin manager, this replaces it; your plugins and their settings stay.
+PB Recorder installs from inside the game, in two steps:
 
-1. Download `ballest-pb-recorder-X.Y.Z.zip` from the [latest release](https://github.com/winterkid09/PB-Recorder/releases/latest).
-2. In Steam, right-click the game and pick **Manage › Browse local files**, then open `Ballest\Binaries\Win64`.
-3. Extract the zip there, so `version.dll` and the `plugins` folder are next to `Ballest-Win64-Shipping.exe`.
-4. Start the game. **PB recorder** is in the footer at the bottom of the screen.
+1. Close the game and install the [plugin manager's recording build](https://github.com/winterkid09/ballest-plugin-manager/tree/native-recording#install).
+   If you use the stock plugin manager, this replaces it; your plugins and their settings stay.
+2. Start the game, click **plugins** in the footer, open **browse** and get **PB Recorder**. **PB recorder** is then in
+   the footer too.
 
-Or let the installer find the game, download the release and check it, in Git Bash:
+The stock plugin manager doesn't list PB Recorder, as it can't record.
 
-```bash
-git clone https://github.com/winterkid09/ballest-plugin-manager.git
-cd ballest-plugin-manager
-./install.sh
-```
+**Updating**: the plugin manager offers new versions of PB Recorder in the game. For a new version of the plugin manager
+itself, install it again as in step 1.
 
-**Updating**: the same steps again. The game doesn't offer updates of this build.
-
-**Uninstalling**: `./uninstall.sh` in that folder, or delete `version.dll`, `libpyrowave-shared-1.dll`,
-`THIRD-PARTY-NOTICES.txt` and the `plugins` folder. Your videos stay.
+**Uninstalling**: remove PB Recorder in the plugin manager, or everything with the plugin manager's `./uninstall.sh`. Your
+videos stay.
 
 ## Usage
 
@@ -114,5 +109,5 @@ manager.
 
 ## License
 
-MIT, see [LICENSE](LICENSE). The release also contains other libraries under their own licenses, listed in its
-`THIRD-PARTY-NOTICES.txt`.
+MIT, see [LICENSE](LICENSE). The plugin manager's build also contains other libraries under their own licenses, listed in
+its `THIRD-PARTY-NOTICES.txt`.

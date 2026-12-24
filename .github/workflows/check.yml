@@ -28,10 +28,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          path: PB-Recorder
+          path: ballest-PB-Recorder
       - uses: actions/checkout@v4
         with:
           repository: winterkid09/ballest-plugin-manager
+          ref: native-recording
           path: ballest-plugin-manager
       - run: sudo apt-get update -q && sudo apt-get install -qy nasm wine64
       - run: ballest-plugin-manager/tools/fetch_compiler.sh
